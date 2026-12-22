@@ -1,0 +1,11 @@
+com\example\chatapp\UserRepository.class
+com\example\chatapp\MessageRepository.class
+com\example\chatapp\Message.class
+com\example\chatapp\ChatAppApplication.class
+com\example\chatapp\WebSocketConfig.class
+com\example\chatapp\User.class
+com\example\chatapp\WebSocketConfig$1.class
+com\example\chatapp\ChatController.class
+com\example\chatapp\ChatController$Incoming.class
+com\example\chatapp\ChatController$Profile.class
+com\example\chatapp\SecurityConfig.class

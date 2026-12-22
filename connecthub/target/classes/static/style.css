@@ -1,0 +1,52 @@
+:root{--ink:#1d2433;--paper:#fff;--wash:#eef1f8;--brand:#3b3fb6;--mine:#ffe8a3;--live:#178a54}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--wash);height:100dvh}
+h1{color:var(--brand);font-size:1.7rem}h2{font-size:1.15rem}ul,ol{list-style:none;padding:0}
+input,button{font:inherit;padding:.65rem .9rem;border-radius:8px;border:1px solid #c5cbdc;color:inherit;background:var(--paper)}
+button{background:var(--brand);border-color:var(--brand);color:#fff;cursor:pointer}
+button.alt{background:none;color:var(--brand)}
+:focus-visible{outline:3px solid #f0a500}
+.auth{display:grid;place-items:center;padding:1rem}
+.auth main{background:var(--paper);padding:2rem;border-radius:16px;width:min(100%,360px)}
+.auth form{display:grid;gap:.75rem}#note{color:var(--brand);margin:.5rem 0}
+.app{display:grid;grid-template-columns:260px 1fr}
+aside{background:var(--paper);border-right:1px solid #d9deeb;overflow:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem;min-height:76px}
+#people button{width:100%;text-align:left;background:none;border:0;border-radius:0;color:var(--ink)}
+#people button.active{background:var(--wash);font-weight:700}
+#people .online::after{content:" ● online";color:var(--live);font-size:.75rem}
+#people [data-unread]::before{content:attr(data-unread);float:right;background:var(--mine);border-radius:99px;padding:0 .5rem}
+section{display:flex;flex-direction:column;min-height:0;min-width:0}
+section header{background:var(--brand);color:#fff}
+#log{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+#log li{align-self:flex-start;max-width:75%;background:var(--paper);padding:.5rem .8rem;border-radius:4px 14px 14px}
+#log li.mine{align-self:flex-end;background:var(--mine);border-radius:14px 4px 14px 14px}
+#log p{white-space:pre-wrap;overflow-wrap:anywhere}#log b{font-size:.8rem;color:var(--brand)}#log time{font-size:.7rem;opacity:.6}
+#composer{display:flex;gap:.5rem;padding:.75rem;background:var(--paper)}#text{flex:1;min-width:0}
+.app{grid-template-columns:340px 1fr}
+.chip{display:flex;align-items:center;gap:.7rem;background:none;border:0;color:inherit;text-align:left;min-width:0}
+.chip span{display:grid;min-width:0}.chip small{opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:#d9dcf7 center/cover;color:var(--brand);display:grid;place-items:center;font-style:normal;font-weight:700}
+#people .chip{width:100%;border-bottom:1px solid var(--wash);color:var(--ink)}
+#people .chip span{flex:1}#people [data-unread]::before{order:2;float:none}
+#people .online::after{content:"●"}#people .online .avatar{box-shadow:0 0 0 2px var(--live)}
+#search{margin:0 .75rem .5rem;width:calc(100% - 1.5rem)}
+section header{justify-content:flex-start}#back{display:none}
+#log{background:#e6e8f6 radial-gradient(#c9cdea 1px,transparent 1px) 0 0/18px 18px}
+dialog{margin:auto;border:0;border-radius:16px;padding:1.5rem;width:min(92vw,360px);color:var(--ink)}
+dialog[open]{display:grid;gap:.8rem}dialog::backdrop{background:#0008}dialog label{display:grid}[hidden]{display:none!important}
+#bigPhoto .avatar{width:120px;height:120px;font-size:3rem;margin:auto}
+@media(max-width:640px){.app{grid-template-columns:1fr;grid-template-rows:100%}
+ .app section,.app.chatting aside{display:none}.app.chatting section{display:flex}#back{display:block}}
+.app{height:100dvh;grid-template-rows:100%}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes bounce{40%{transform:translateY(-5px)}}
+#people li,#log li:not(.end),.auth main,dialog[open]{animation:rise .3s ease-out backwards}
+#people .chip{transition:background .2s,padding .2s}#people .chip:hover{background:var(--wash);padding-left:1.2rem}
+button{transition:transform .15s}button:active{transform:scale(.95)}
+#log li.end{background:none;padding:0;min-height:1px}
+#log li.dots{display:flex;flex:none;gap:4px;padding:.9rem}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:bounce 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@media(max-width:640px){.app{grid-template-rows:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

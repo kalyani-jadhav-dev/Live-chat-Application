@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ConnectHub - Log in</title><link rel="stylesheet" href="style.css"></head>
+<body class="auth"><main>
+<h1>ConnectHub</h1><p>Chat with your group, live.</p><p id="note" role="status"></p>
+<form method="post" action="/login">
+ <input name="username" placeholder="Username (3-20 letters or numbers)" aria-label="Username" required>
+ <input name="password" type="password" placeholder="Password (6+ characters)" aria-label="Password" required>
+ <button>Log in</button>
+ <button formaction="/register" class="alt">Create account</button>
+</form></main>
+<script>
+const q = location.search.slice(1);
+note.textContent = {error:"Wrong username or password.", registered:"Account created. Log in now.",
+ invalid:"Use a new username (3-20 letters or numbers) and a password of 6-60 characters."}[q] || "";
+</script></body></html>
